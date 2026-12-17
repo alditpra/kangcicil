@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#07281f">
+<title>KangCicil — Cicilan Syariah, Transparan di Awal</title>
+<style>
+:root{
+  --emerald-950:#05211a; --emerald-900:#07281f; --emerald-800:#0b3d2e; --emerald-700:#11543f;
+  --emerald-100:#dcebe2; --gold:#c6a15b; --gold-soft:#e3c98f; --gold-deep:#9a7a3c;
+  --cream:#f7f1e3; --cream-2:#efe5d0; --paper:#fffdf7; --ink:#1d2a24; --muted:#66736a;
+  --line:#e2d7bd; --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;font-optical-sizing:auto}
+button,a,[role="button"]{touch-action:manipulation}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,select,textarea{font:inherit;font-size:16px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px calc(28px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(168deg,var(--emerald-800) 0%,var(--emerald-900) 58%,var(--emerald-950) 100%);color:var(--cream);overflow:hidden;border-radius:0 0 34px 34px}
+.hero::before{content:"";position:absolute;inset:0;opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e3c98f' stroke-width='1.2'%3E%3Cpath d='M36 6 L45 27 L66 36 L45 45 L36 66 L27 45 L6 36 L27 27 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0 L14 14 M72 0 L58 14 M0 72 L14 58 M72 72 L58 58'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:72px 72px}
+.hero::after{content:"";position:absolute;left:50%;bottom:-190px;width:420px;height:300px;transform:translateX(-50%);border:1px solid rgba(198,161,91,.35);border-radius:210px 210px 0 0;pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 34px;text-align:center}
+.mock-chip{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(198,161,91,.5);border-radius:999px;padding:5px 12px}
+.mock-chip i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+.logo{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.logo-mark{width:58px;height:58px;color:var(--gold-soft)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:42px;font-weight:600;letter-spacing:-.01em;line-height:1.05}
+h1 em{font-style:italic;color:var(--gold-soft)}
+.tagline{margin-top:10px;font-size:15px;color:#cfded2;max-width:330px;margin-left:auto;margin-right:auto}
+.tagline b{color:var(--cream);font-weight:600}
+.hero-stats{margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(227,201,143,.28);padding-top:16px}
+.hero-stats div+div{border-left:1px solid rgba(227,201,143,.18)}
+.hero-stats b{display:block;font-family:Georgia,serif;font-size:19px;font-weight:600;color:var(--gold-soft)}
+.hero-stats span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a9bfb0}
+.hero-art{margin:24px auto 0;width:min(300px,82vw)}
+.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 28px rgba(0,0,0,.28))}
+
+/* ---------- Sections ---------- */
+section{margin-top:30px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:600;letter-spacing:-.01em;margin-top:7px;color:var(--emerald-900)}
+.sub{font-size:13.5px;color:var(--muted);margin-top:5px}
+
+/* Steps */
+.steps{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.steps::before{content:"";position:absolute;top:21px;left:13%;right:13%;height:1px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 10px);opacity:.65}
+.step{text-align:center;position:relative}
+.step .dot{width:42px;height:42px;margin:0 auto;border-radius:14px 14px 14px 4px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;color:var(--emerald-700);box-shadow:0 2px 8px rgba(11,61,46,.07)}
+.step .dot svg{width:20px;height:20px}
+.step b{display:block;font-size:12px;margin-top:8px;color:var(--emerald-900);line-height:1.3}
+.step span{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+/* Akad explainer */
+.akad-grid{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.akad-card{background:var(--paper);border:1px solid var(--line);border-radius:22px 22px 22px 8px;padding:17px 16px 15px;position:relative;overflow:hidden}
+.akad-card::before{content:"";position:absolute;top:-26px;right:-26px;width:76px;height:76px;border:1px solid rgba(198,161,91,.4);border-radius:38px 38px 0 0;transform:rotate(45deg)}
+.akad-icon{width:54px;height:54px;border-radius:27px 27px 14px 14px;background:linear-gradient(160deg,var(--emerald-700),var(--emerald-900));color:var(--gold-soft);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 4px 12px rgba(11,61,46,.18)}
+.akad-icon svg{width:29px;height:29px}
+.akad-card .ar{font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--gold-deep)}
+.akad-card h3{font-family:Georgia,serif;font-size:19px;font-weight:600;color:var(--emerald-900);margin-top:1px}
+.akad-card p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.akad-card p b{color:var(--ink);font-weight:600}
+
+/* Segmented */
+.seg{margin-top:18px;position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--emerald-800);border-radius:999px;transition:transform 280ms var(--ease-out)}
+.seg[data-tab="qardh"] .seg-thumb{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;padding:11px 6px;font-size:13.5px;font-weight:600;color:var(--muted);border-radius:999px;transition:color 200ms ease,transform 140ms var(--ease-out)}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-selected="true"]{color:var(--cream)}
+.seg button small{display:block;font-size:10.5px;font-weight:500;opacity:.75;letter-spacing:.04em}
+
+/* Offer cards */
+.offers{margin-top:16px;display:flex;flex-direction:column;gap:13px}
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:24px 24px 24px 8px;padding:18px;box-shadow:0 3px 14px rgba(11,61,46,.06);animation:rise 380ms var(--ease-out) backwards;overflow:hidden;transition:transform 140ms var(--ease-out),border-color 200ms ease;text-align:left;width:100%}
+.offer:active{transform:scale(.985)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.offer-art{margin:-18px -18px 16px;height:82px;position:relative;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(120deg,var(--emerald-700),var(--emerald-900) 70%);overflow:hidden}
+.offer-art::before{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e3c98f' stroke-width='1.2'%3E%3Cpath d='M36 6 L45 27 L66 36 L45 45 L36 66 L27 45 L6 36 L27 27 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px}
+.offer-art::after{content:"";position:absolute;right:-34px;top:-58px;width:130px;height:130px;border:1px solid rgba(227,201,143,.4);border-radius:65px 65px 0 0;transform:rotate(38deg)}
+.art-icon{position:relative;z-index:1;flex:none;width:54px;height:54px;border-radius:27px 27px 13px 13px;background:rgba(247,241,227,.12);border:1px solid rgba(227,201,143,.45);color:var(--gold-soft);display:grid;place-items:center}
+.art-icon svg{width:31px;height:31px}
+.art-label{position:relative;z-index:1;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-soft);line-height:1.5}
+.art-label small{display:block;font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:none;color:#cfded2}
+.offer-top{display:flex;gap:12px;align-items:flex-start}
+.avatar{flex:none;width:46px;height:46px;border-radius:16px 16px 16px 5px;background:linear-gradient(150deg,var(--emerald-700),var(--emerald-900));color:var(--gold-soft);display:grid;place-items:center}
+.avatar svg{width:23px;height:23px}
+.offer-name{font-weight:700;font-size:15px;color:var(--emerald-900);line-height:1.3}
+.offer-name .verified{vertical-align:-2px;margin-left:5px}
+.verified{color:var(--emerald-700);display:inline-grid;place-items:center}
+.verified svg{width:15px;height:15px}
+.offer-meta{font-size:12px;color:var(--muted);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
+.offer-meta .star{color:var(--gold-deep);font-weight:700}
+.akad-badge{margin-left:auto;flex:none;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);border:1px solid rgba(198,161,91,.55);padding:4px 9px;border-radius:999px}
+.offer-nums{margin-top:15px;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;background:var(--cream);border:1px dashed var(--line);border-radius:16px;padding:12px 14px}
+.offer-nums span{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.offer-nums b{display:block;font-size:14.5px;color:var(--emerald-900);margin-top:2px}
+.offer-nums .total b{color:var(--gold-deep);font-size:15.5px}
+.offer-cta{margin-top:14px;display:flex;align-items:center;justify-content:space-between}
+.offer-cta small{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.offer-cta small svg{width:14px;height:14px;color:var(--emerald-700)}
+.pilih{font-size:13px;font-weight:700;color:var(--cream);background:var(--emerald-800);padding:10px 18px;border-radius:999px;transition:transform 140ms var(--ease-out)}
+.offer:active .pilih{transform:scale(.96)}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* Score + status */
+.panel{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:24px 24px 24px 8px;padding:19px 18px;box-shadow:0 3px 14px rgba(11,61,46,.06)}
+.score-row{display:flex;align-items:center;gap:16px}
+.score-ring{flex:none;width:78px;height:78px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;font-weight:600;color:var(--emerald-900)}
+.score-txt b{font-size:15px;color:var(--emerald-900)}
+.score-txt p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.chips{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:600;color:var(--emerald-700);background:var(--emerald-100);border-radius:999px;padding:5px 11px}
+.status-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.status-head b{font-size:15px;color:var(--emerald-900)}
+.status-head span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.lancar{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald-700);background:var(--emerald-100);padding:5px 10px;border-radius:999px}
+.progress{margin-top:16px;height:8px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+.progress i{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,var(--emerald-700),var(--gold))}
+.progress-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:7px}
+.timeline{margin-top:18px;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl{position:relative;padding:0 0 16px}
+.tl:last-child{padding-bottom:2px}
+.tl::before{content:"";position:absolute;left:-23px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--gold)}
+.tl.done::before{background:var(--emerald-700);border-color:var(--emerald-700)}
+.tl b{font-size:13.5px;color:var(--emerald-900)}
+.tl span{display:block;font-size:12px;color:var(--muted)}
+.tl .amt{position:absolute;right:0;top:0;font-size:13px;font-weight:700;color:var(--emerald-900)}
+.tl.next b{color:var(--gold-deep)}
+
+footer{margin-top:34px;text-align:center;padding-top:20px;border-top:1px solid var(--line)}
+footer .orn{color:var(--gold);display:flex;justify-content:center;margin-bottom:10px}
+footer p{font-size:12px;color:var(--muted);line-height:1.65;max-width:360px;margin:0 auto}
+
+/* Bottom sheet */
+.scrim{position:fixed;inset:0;background:rgba(5,33,26,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity 260ms ease;z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--paper);border-radius:28px 28px 0 0;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);transition:transform 380ms var(--ease-drawer);padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(5,33,26,.3)}
+@media(min-width:560px){.sheet{left:50%;right:auto;width:520px;margin-left:-260px}}
+.sheet.open{transform:translateY(0)}
+.grab{width:42px;height:5px;border-radius:99px;background:var(--line);margin:4px auto 14px}
+.sheet h3{font-family:Georgia,serif;font-size:22px;font-weight:600;color:var(--emerald-900)}
+.sheet .who{font-size:13px;color:var(--muted);margin-top:3px}
+.field{margin-top:15px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink);outline:none;transition:border-color 180ms ease}
+.field input:focus,.field select:focus{border-color:var(--emerald-700)}
+.ringkasan{margin-top:19px;background:var(--emerald-900);color:var(--cream);border-radius:20px 20px 20px 7px;padding:17px;position:relative;overflow:hidden}
+.ringkasan::before{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e3c98f' stroke-width='1.2'%3E%3Cpath d='M36 6 L45 27 L66 36 L45 45 L36 66 L27 45 L6 36 L27 27 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px}
+.ringkasan>*{position:relative}
+.ringkasan h4{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-soft)}
+.rrow{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px dashed rgba(227,201,143,.25)}
+.rrow:last-of-type{border-bottom:0}
+.rrow b{font-variant-numeric:tabular-nums}
+.rrow.grand{font-size:15px;padding-top:11px}
+.rrow.grand b{color:var(--gold-soft);font-size:17px}
+.ringkasan p{font-size:11.5px;color:#b9cec0;margin-top:9px;line-height:1.55}
+.wa-btn{margin-top:17px;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:16px;border-radius:999px;background:var(--emerald-800);color:var(--cream);font-weight:700;font-size:15px;text-decoration:none;transition:transform 140ms var(--ease-out)}
+.wa-btn:active{transform:scale(.97)}
+.wa-btn svg{width:19px;height:19px}
+.batal{width:100%;padding:13px;font-size:14px;font-weight:600;color:var(--muted);transition:transform 140ms var(--ease-out)}
+.batal:active{transform:scale(.97)}
+@media(min-width:720px){
+  .wrap{max-width:880px;padding:0 28px calc(40px + env(safe-area-inset-bottom,0px))}
+  .hero-in{max-width:880px;padding:34px 28px 44px;text-align:left}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;margin-top:8px}
+  .logo{align-items:flex-start;margin-top:14px}
+  .logo-mark{width:64px;height:64px}
+  h1{font-size:56px}
+  .tagline{margin-left:0;margin-right:0;font-size:16.5px;max-width:420px}
+  .hero-stats{max-width:460px}
+  .hero-art{margin:0;width:100%}
+  section{margin-top:42px}
+  h2{font-size:30px}
+  .steps{gap:18px}
+  .step .dot{width:56px;height:56px;border-radius:18px 18px 18px 6px}
+  .step .dot svg{width:26px;height:26px}
+  .steps::before{top:28px}
+  .step b{font-size:13.5px}.step span{font-size:12px}
+  .akad-grid{gap:18px}
+  .akad-card{padding:24px 22px 20px}
+  .seg{max-width:560px;margin-left:auto;margin-right:auto}
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .panel{padding:24px 22px}
+  footer p{max-width:560px}
+  .sheet{width:560px;margin-left:-280px}
+}
+@media(min-width:1080px){
+  .wrap{max-width:1180px;padding:0 36px calc(48px + env(safe-area-inset-bottom,0px))}
+  .hero-in{max-width:1180px;padding:44px 36px 56px}
+  .hero-grid{grid-template-columns:1fr 1fr;gap:56px}
+  h1{font-size:68px}
+  .tagline{font-size:18px}
+  .hero-art{max-width:520px;justify-self:end;width:100%}
+  .offers{grid-template-columns:repeat(3,1fr);gap:18px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .duo section{margin-top:42px}
+}
+@media(hover:hover) and (pointer:fine){
+  .offer{transition:transform 200ms var(--ease-out),border-color 200ms ease,box-shadow 200ms ease}
+  .offer:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,61,46,.13)}
+  .pilih:hover{background:var(--emerald-700)}
+  .seg button:hover{color:var(--emerald-900)}
+  .seg button[aria-selected="true"]:hover{color:var(--cream)}
+  .wa-btn:hover{background:var(--emerald-700)}
+  .akad-card{transition:transform 200ms var(--ease-out),border-color 200ms ease}
+  .akad-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+}
+@media(prefers-reduced-motion:reduce){.offer{animation:none;opacity:1;transform:none}.sheet,.seg-thumb{transition-duration:1ms}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="mock-chip"><i></i>Mockup Demonstrasi — Data Contoh</span>
+    <div class="hero-grid">
+    <div class="hero-copy">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"/>
+        <circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="2.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <h1>Kang<em>Cicil</em></h1>
+    </div>
+    <p class="tagline">Cicilan syariah tanpa riba. <b>Total bayar jelas di awal</b>, akad disepakati sebelum tanda tangan.</p>
+    <div class="hero-stats num">
+      <div><b>128</b><span>Pemberi pinjaman</span></div>
+      <div><b>Rp0</b><span>Biaya tersembunyi</span></div>
+      <div><b>2 akad</b><span>Murabahah · Qardh</span></div>
+    </div>
+    </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 300" fill="none" role="img" aria-label="Ilustrasi masjid dan dokumen akad">
+          <path d="M42 292V152C42 84 108 58 180 18c72 40 138 66 138 134v140" stroke="#c6a15b" stroke-width="2" fill="rgba(17,84,63,.38)"/>
+          <path d="M60 292V158c0-58 56-82 120-118 64 36 120 60 120 118v134" stroke="rgba(227,201,143,.45)" stroke-width="1.4" stroke-dasharray="5 6"/>
+          <path d="M214 34a27 27 0 1 0 19 46 21 21 0 1 1-19-46z" fill="#e3c98f"/>
+          <g fill="#e3c98f"><path d="M96 66l3.5 9 9 3.5-9 3.5L96 91l-3.5-9-9-3.5 9-3.5z"/><path d="M272 104l2.6 6.8 6.8 2.6-6.8 2.6L272 123l-2.6-6.8-6.8-2.6 6.8-2.6z"/><path d="M82 138l2.2 5.6 5.6 2.2-5.6 2.2L82 154l-2.2-5.6-5.6-2.2 5.6-2.2z"/></g>
+          <g stroke="#e3c98f" stroke-width="2" stroke-linejoin="round">
+            <path d="M72 292V176M92 292V176" />
+            <path d="M64 176c0-16 8-24 18-34 10 10 18 18 18 34z" fill="#11543f"/>
+            <path d="M268 292V176M288 292V176"/>
+            <path d="M260 176c0-16 8-24 18-34 10 10 18 18 18 34z" fill="#11543f"/>
+            <path d="M66 196h32M262 196h32"/>
+          </g>
+          <path d="M118 292v-84h124v84" fill="#0b3d2e" stroke="#e3c98f" stroke-width="2"/>
+          <path d="M122 208c0-42 28-56 58-84 30 28 58 42 58 84z" fill="#c6a15b"/>
+          <path d="M180 124v-16M180 96a7 7 0 1 0 .01 0" stroke="#e3c98f" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M162 292v-44c0-12 8-18 18-24 10 6 18 12 18 24v44z" fill="#f7f1e3"/>
+          <g fill="#e3c98f"><path d="M132 238v-22c0-7 5-11 10-14 5 3 10 7 10 14v22z"/><path d="M208 238v-22c0-7 5-11 10-14 5 3 10 7 10 14v22z"/></g>
+          <g>
+            <ellipse cx="98" cy="282" rx="30" ry="9" fill="#9a7a3c"/>
+            <ellipse cx="98" cy="272" rx="30" ry="9" fill="#c6a15b"/>
+            <ellipse cx="98" cy="262" rx="30" ry="9" fill="#e3c98f"/>
+            <path d="M98 254l2.4 6 6 2.4-6 2.4L98 271l-2.4-6.2-6-2.4 6-2.4z" fill="#9a7a3c"/>
+          </g>
+          <g transform="rotate(6 278 244)">
+            <rect x="238" y="206" width="80" height="76" rx="10" fill="#fffdf7" stroke="#c6a15b" stroke-width="2"/>
+            <path d="M252 226h52M252 240h52M252 254h34" stroke="#11543f" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+            <circle cx="296" cy="264" r="13" fill="#11543f"/>
+            <path d="M296 256l2.2 5.4 5.4 2.2-5.4 2.2L296 271l-2.2-5.2-5.4-2.2 5.4-2.2z" fill="#e3c98f"/>
+          </g>
+          <path d="M42 292h276" stroke="#c6a15b" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-label="Cara kerja">
+    <p class="eyebrow">Cara Kerja</p>
+    <h2>Empat langkah, tanpa kejutan</h2>
+    <div class="steps">
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></div><b>Cari pemberi</b><span>Bandingkan penawaran</span></div>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div><b>Ajukan</b><span>Isi keperluan &amp; nominal</span></div>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b>Akad</b><span>Total disepakati di awal</span></div>
+      <div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></div><b>Cicil</b><span>Sampai lunas, tetap</span></div>
+    </div>
+  </section>
+
+  <section aria-label="Dua akad">
+    <p class="eyebrow">Dua Akad</p>
+    <h2>Kenali dulu akadnya</h2>
+    <div class="akad-grid">
+      <article class="akad-card">
+        <div class="akad-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5L12 13l8.5-4.5M12 13v7"/><path d="M16.8 6.2l-4.6 2.4"/></svg></div>
+        <p class="ar">murābaḥah</p><h3>Murabahah</h3>
+        <p>Untuk <b>barang</b>. Pemberi pinjaman membelikan barangnya, lalu menjual ke kamu secara cicilan. <b>Harga total disepakati di awal</b> dan tidak berubah.</p>
+      </article>
+      <article class="akad-card">
+        <div class="akad-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h12A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-12A2.5 2.5 0 0 1 3 16.5z"/><path d="M3 9.5h14.5a2.5 2.5 0 0 1 0 5H3"/><circle cx="16.6" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg></div>
+        <p class="ar">qarḍh</p><h3>Qardh</h3>
+        <p>Untuk <b>dana tunai</b>. Pinjaman <b>tanpa imbalan</b> — kamu mengembalikan persis sebesar yang dipinjam, hanya ada biaya admin yang jelas di muka.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Katalog penawaran">
+    <p class="eyebrow">Marketplace</p>
+    <h2>Pilih mau berhutang ke mana</h2>
+    <p class="sub">Setiap penawaran menampilkan total bayar contoh untuk Rp5.000.000 selama 12 bulan.</p>
+    <div class="seg" id="seg" data-tab="murabahah" role="tablist" aria-label="Filter akad">
+      <div class="seg-thumb"></div>
+      <button role="tab" aria-selected="true" data-tab="murabahah">Murabahah<small>untuk barang</small></button>
+      <button role="tab" aria-selected="false" data-tab="qardh">Qardh<small>dana tunai</small></button>
+    </div>
+    <div class="offers" id="offers"></div>
+    <p class="note">Nama lembaga, rating, dan angka di atas adalah data contoh untuk demonstrasi.</p>
+  </section>
+
+  <div class="duo">
+  <section aria-label="Skor kelayakan">
+    <p class="eyebrow">Profil Peminjam</p>
+    <h2>Skor kelayakanmu</h2>
+    <div class="panel">
+      <div class="score-row">
+        <div class="score-ring">
+          <svg width="78" height="78" viewBox="0 0 78 78">
+            <circle cx="39" cy="39" r="33" fill="none" stroke="#efe5d0" stroke-width="8"/>
+            <circle cx="39" cy="39" r="33" fill="none" stroke="#11543f" stroke-width="8" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="41.5"/>
+          </svg>
+          <div class="val num">82</div>
+        </div>
+        <div class="score-txt">
+          <b>Amanah — layak dibiayai</b>
+          <p>Skor dari riwayat cicilan tepat waktu, kelengkapan data, dan beban cicilan terhadap penghasilan. Makin tinggi, makin banyak penawaran terbuka.</p>
+        </div>
+      </div>
+      <div class="chips"><span class="chip">3 cicilan lunas</span><span class="chip">0 tunggakan</span><span class="chip">Data terverifikasi</span></div>
+    </div>
+  </section>
+
+  <section aria-label="Status cicilan">
+    <p class="eyebrow">Cicilan Berjalan</p>
+    <h2>Contoh status cicilan</h2>
+    <div class="panel">
+      <div class="status-head">
+        <div><b>Laptop untuk usaha — Murabahah</b><span>BMT Amanah Sejahtera · akad 12 bulan</span></div>
+        <span class="lancar">Lancar</span>
+      </div>
+      <div class="progress"><i></i></div>
+      <div class="progress-lbl num"><span>Terbayar 5 dari 12</span><span>Sisa pokok Rp3.150.000</span></div>
+      <div class="timeline num">
+        <div class="tl done"><b>Cicilan ke-5 terbayar</b><span>5 Desember 2026 · tepat waktu</span><span class="amt">Rp450.000</span></div>
+        <div class="tl next"><b>Jatuh tempo berikutnya</b><span>5 Januari 2027 · cicilan ke-6</span><span class="amt">Rp450.000</span></div>
+        <div class="tl"><b>Lunas</b><span>5 Juli 2027 · total terbayar Rp5.400.000, sesuai akad</span></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <footer>
+    <div class="orn"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"/><circle cx="32" cy="32" r="7"/></svg></div>
+    <p>KangCicil adalah konsep demonstrasi untuk perkuliahan. Nama lembaga, angka, skor, dan nomor WhatsApp adalah contoh — bukan penawaran pembiayaan sungguhan.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="sheetTitle">Ajukan pembiayaan</h3>
+  <p class="who" id="sheetWho"></p>
+  <form id="form" novalidate>
+    <div class="field"><label for="fNama">Nama lengkap</label><input id="fNama" type="text" autocomplete="name" placeholder="cth. Siti Rahmawati"></div>
+    <div class="field"><label for="fPerlu">Keperluan</label><input id="fPerlu" type="text" placeholder="cth. Laptop untuk usaha online"></div>
+    <div class="field"><label for="fNominal">Nominal (Rp)</label><input id="fNominal" type="text" inputmode="numeric" value="5.000.000"></div>
+    <div class="field"><label for="fTenor">Tenor</label>
+      <select id="fTenor"><option value="6">6 bulan</option><option value="12" selected>12 bulan</option><option value="18">18 bulan</option><option value="24">24 bulan</option></select>
+    </div>
+    <div class="ringkasan" aria-live="polite">
+      <h4>Ringkasan Akad — Transparan di Awal</h4>
+      <div class="rrow"><span id="rPokokLbl">Harga barang</span><b id="rPokok">—</b></div>
+      <div class="rrow"><span id="rMarginLbl">Margin disepakati</span><b id="rMargin">—</b></div>
+      <div class="rrow grand"><span>Total yang dibayar</span><b id="rTotal">—</b></div>
+      <div class="rrow"><span>Cicilan per bulan</span><b id="rCicilan">—</b></div>
+      <p id="rNote"></p>
+    </div>
+    <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 0-16.6 4.2L3 21l4.9-1.3A9 9 0 0 0 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.4-1.4 2-2.8 1.8-4-.6-7.4-4-8-8C6.5 7.4 7.1 6.3 8.5 6l1 2.5z" fill="currentColor" stroke="none" opacity=".9"/></svg>
+      Kirim pengajuan via WhatsApp
+    </a>
+    <button type="button" class="batal" id="batal">Batal</button>
+  </form>
+</div>
+
+<script>
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const ICONS = {
+  bmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10M20 21V10M2 21h20M12 3l9 5H3z"/><path d="M8 21v-6M12 21v-6M16 21v-6"/></svg>',
+  koperasi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.2.3 3.7 1.9 4.1 4.3"/></svg>',
+  person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.1 3.1-.5 1 3 3 1-.5 3.1L23 13l-2 2.3.5 3.1-3 1-1 3-3.1-.5L12 24l-2.4-2.1-3.1.5-1-3-3-1 .5-3.1L1 13l2-2.3L2.5 7.6l3-1 1-3 3.1.5z" transform="scale(.92) translate(1 -1)"/><path d="M8.6 12.4l2.3 2.3 4.5-4.7" fill="none" stroke="#fffdf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>',
+  laptop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="10.5" rx="1.8"/><path d="M2.8 19.5h18.4l-1.7-3H4.5z"/><path d="M12 7.2l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="currentColor" stroke="none" opacity=".85"/></svg>',
+  motor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17L9 10h4l2.5 4h3M9 10L7.5 6.5H5M13 10l-1.8-3.5h3.3l3 7"/></svg>',
+  rumah:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 9.8V20h11V9.8"/><path d="M10 20v-5.2c0-1.2.9-2 2-2.6 1.1.6 2 1.4 2 2.6V20"/></svg>',
+  dompet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h12A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-12A2.5 2.5 0 0 1 3 16.5z"/><path d="M3 9.5h14.5a2.5 2.5 0 0 1 0 5H3"/><circle cx="16.6" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg>',
+  koin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="M9 5.8l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="currentColor" stroke="none" opacity=".85"/><path d="M14.8 5.2a5.5 5.5 0 0 1 4 6.3M14.5 18.8a5.5 5.5 0 0 0 5-5.3"/></svg>',
+  tangan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3.4"/><path d="M12 3.9l.7 1.7 1.7.7-1.7.7L12 8.7l-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor" stroke="none" opacity=".85"/><path d="M3.5 15.5c2.8-.4 4.6.2 6.3 1.6 1 .8 2.3 1.1 3.7 1h5a2 2 0 0 1 .6 3.9H10a7 7 0 0 1-4.4-1.7L3.5 18z"/></svg>'
+};
+const OFFERS = [
+  {id:1,cat:"laptop",catLbl:"Barang produktif",catSub:"laptop · alat usaha",akad:"murabahah",nama:"BMT Amanah Sejahtera",jenis:"BMT · Tangerang",icon:"bmt",rating:"4,9",ulasan:312,plafon:"s.d. Rp25 jt",tenor:"6–24 bln",rate:0.08,rateLbl:"Margin 8%",cair:"Cair 1–2 hari"},
+  {id:2,cat:"motor",catLbl:"Kendaraan",catSub:"motor · kebutuhan keluarga",akad:"murabahah",nama:"Koperasi Syariah Barokah",jenis:"Koperasi syariah · Jakarta",icon:"koperasi",rating:"4,8",ulasan:204,plafon:"s.d. Rp15 jt",tenor:"6–18 bln",rate:0.09,rateLbl:"Margin 9%",cair:"Cair 2–3 hari"},
+  {id:3,cat:"rumah",catLbl:"Renovasi rumah",catSub:"bahan bangunan · perabot",akad:"murabahah",nama:"H. Mahmud — Perorangan",jenis:"Perorangan terverifikasi · Bekasi",icon:"person",rating:"5,0",ulasan:47,plafon:"s.d. Rp10 jt",tenor:"6–12 bln",rate:0.07,rateLbl:"Margin 7%",cair:"Cair hari yang sama"},
+  {id:4,cat:"dompet",catLbl:"Dana tunai",catSub:"modal usaha kecil",akad:"qardh",nama:"BMT Amanah Sejahtera",jenis:"BMT · Tangerang",icon:"bmt",rating:"4,9",ulasan:312,plafon:"s.d. Rp5 jt",tenor:"3–12 bln",fee:50000,rateLbl:"Admin Rp50 rb",cair:"Cair 1 hari"},
+  {id:5,cat:"koin",catLbl:"Dana tunai",catSub:"kebutuhan mendesak",akad:"qardh",nama:"Dana Umat Peduli",jenis:"Lembaga sosial · Depok",icon:"koperasi",rating:"4,9",ulasan:158,plafon:"s.d. Rp3 jt",tenor:"3–10 bln",fee:25000,rateLbl:"Admin Rp25 rb",cair:"Cair 1–2 hari"},
+  {id:6,cat:"tangan",catLbl:"Dana tunai",catSub:"tanpa biaya admin",akad:"qardh",nama:"Ustzh. Fatimah — Perorangan",jenis:"Perorangan terverifikasi · Bogor",icon:"person",rating:"5,0",ulasan:63,plafon:"s.d. Rp2 jt",tenor:"3–6 bln",fee:0,rateLbl:"Admin Rp0",cair:"Cair hari yang sama"}
+];
+const CONTOH = 5000000, TENOR_CONTOH = 12;
+function hitung(o, nominal, tenor){
+  const tambahan = o.akad === "murabahah" ? nominal * o.rate * (tenor/12) : o.fee;
+  const total = nominal + tambahan;
+  return {tambahan, total, cicilan: total/tenor};
+}
+const offersEl = document.getElementById("offers");
+function render(tab){
+  offersEl.innerHTML = OFFERS.filter(o=>o.akad===tab).map((o,i)=>{
+    const h = hitung(o, CONTOH, TENOR_CONTOH);
+    return `<button class="offer" style="animation-delay:${i*70}ms" data-id="${o.id}" aria-label="Pilih penawaran ${o.nama}">
+      <div class="offer-art" aria-hidden="true"><span class="art-icon">${ICONS[o.cat]}</span><span class="art-label">${o.catLbl}<small>${o.catSub}</small></span></div>
+      <div class="offer-top">
+        <div class="avatar">${ICONS[o.icon]}</div>
+        <div>
+          <div class="offer-name">${o.nama}<span class="verified">${ICONS.check}</span></div>
+          <div class="offer-meta"><span>${o.jenis}</span><span class="star num">★ ${o.rating} (${o.ulasan})</span></div>
+        </div>
+        <span class="akad-badge">${o.akad}</span>
+      </div>
+      <div class="offer-nums num">
+        <div><span>Plafon</span><b>${o.plafon}</b></div>
+        <div><span>Tenor</span><b>${o.tenor}</b></div>
+        <div><span>${o.akad==="murabahah"?"Margin":"Biaya admin"}</span><b>${o.rateLbl.replace(/^(Margin|Admin) /,"")}</b></div>
+        <div class="total"><span>Total bayar contoh</span><b>${rp(h.total)}</b></div>
+        <div><span>Cicilan/bln</span><b>${rp(h.cicilan)}</b></div>
+        <div><span>Pokok contoh</span><b>${rp(CONTOH)}</b></div>
+      </div>
+      <div class="offer-cta"><small>${ICONS.bolt}${o.cair}</small><span class="pilih">Pilih penawaran</span></div>
+    </button>`;
+  }).join("");
+  offersEl.querySelectorAll(".offer").forEach(el=>el.addEventListener("click",()=>openSheet(+el.dataset.id)));
+}
+const seg = document.getElementById("seg");
+seg.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{
+  seg.dataset.tab = btn.dataset.tab;
+  seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected", b===btn ? "true":"false"));
+  render(btn.dataset.tab);
+}));
+render("murabahah");
+
+/* Sheet */
+const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim");
+const fNama=document.getElementById("fNama"), fPerlu=document.getElementById("fPerlu"),
+      fNominal=document.getElementById("fNominal"), fTenor=document.getElementById("fTenor");
+let current=null;
+function nominalVal(){ return parseInt(fNominal.value.replace(/\D/g,""),10)||0; }
+function updateCalc(){
+  if(!current) return;
+  const nominal=nominalVal(), tenor=+fTenor.value, h=hitung(current,nominal,tenor);
+  document.getElementById("rPokokLbl").textContent = current.akad==="murabahah" ? "Harga barang" : "Pokok pinjaman";
+  document.getElementById("rMarginLbl").textContent = current.akad==="murabahah" ? "Margin disepakati" : "Biaya admin";
+  document.getElementById("rPokok").textContent = rp(nominal);
+  document.getElementById("rMargin").textContent = rp(h.tambahan);
+  document.getElementById("rTotal").textContent = rp(h.total);
+  document.getElementById("rCicilan").textContent = rp(h.cicilan) + " × " + tenor;
+  document.getElementById("rNote").textContent = current.akad==="murabahah"
+    ? "Harga total ini tetap sampai lunas. Tidak ada denda berbunga; keterlambatan dibicarakan, bukan ditambah margin."
+    : "Kamu mengembalikan pokok persis seperti dipinjam. Biaya admin dibayar sekali di awal, bukan bunga.";
+  const msg = [
+    "Assalamu'alaikum, saya mau mengajukan pembiayaan lewat KangCicil (mockup demonstrasi).",
+    "Pemberi pinjaman: " + current.nama,
+    "Akad: " + (current.akad==="murabahah" ? "Murabahah (barang)" : "Qardh (tunai)"),
+    "Nama: " + (fNama.value.trim()||"-"),
+    "Keperluan: " + (fPerlu.value.trim()||"-"),
+    "Nominal: " + rp(nominal),
+    "Tenor: " + tenor + " bulan",
+    "Total bayar sesuai akad: " + rp(h.total),
+    "Cicilan per bulan: " + rp(h.cicilan)
+  ].join("\n");
+  document.getElementById("waBtn").href = "https://wa.me/6281234567890?text=" + encodeURIComponent(msg);
+}
+function openSheet(id){
+  current = OFFERS.find(o=>o.id===id);
+  document.getElementById("sheetWho").textContent =
+    current.nama + " · akad " + current.akad + " · " + current.rateLbl.toLowerCase() + " · " + current.cair.toLowerCase();
+  fPerlu.placeholder = current.akad==="murabahah" ? "cth. Laptop untuk usaha online" : "cth. Modal stok warung";
+  sheet.hidden=false;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ sheet.classList.add("open"); scrim.classList.add("open"); }));
+  updateCalc();
+}
+function closeSheet(){
+  sheet.classList.remove("open"); scrim.classList.remove("open");
+  setTimeout(()=>{ sheet.hidden=true; }, 400);
+}
+scrim.addEventListener("click", closeSheet);
+document.getElementById("batal").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !sheet.hidden) closeSheet(); });
+[fNama,fPerlu,fTenor].forEach(el=>el.addEventListener("input", updateCalc));
+fNominal.addEventListener("input", ()=>{
+  const v=nominalVal();
+  fNominal.value = v ? v.toLocaleString("id-ID") : "";
+  updateCalc();
+});
+</script>
+</body>
+</html>
